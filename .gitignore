@@ -222,6 +222,7 @@ __marimo__/
 # Project specific
 /content/*
 !/content/.gitkeep
+!/content/*.md
 /public/*
 !/public/.gitkeep
 
