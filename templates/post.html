@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="prose prose-slate max-w-none">
+    <h1 class="text-4xl font-bold mb-2">{{ title }}</h1>
+    
+    <!-- Tags Section -->
+    {% if tags %}
+    <div class="flex flex-wrap gap-2 mb-8">
+        {% for tag in tags %}
+        <span class="text-[10px] font-bold uppercase tracking-widest bg-gray-100 text-gray-500 px-2 py-1 rounded">
+            {{ tag }}
+        </span>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Toggleable Table of Contents -->
+    <div class="mb-8 border-b border-gray-100 pb-4">
+        <button 
+            onclick="toggleToc()" 
+            class="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-gray-500 hover:text-black transition-colors"
+            aria-expanded="false"
+            id="toc-button"
+        >
+            <span>Contents</span>
+            <svg id="toc-arrow" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+        </button>
+        <div id="toc-container" class="hidden mt-4 text-sm text-gray-600 border-l border-gray-100 pl-4">
+            {{ toc|safe }}
+        </div>
+    </div>
+
+    <div class="article-body">
+        {{ content|safe }}
+    </div>
+</article>
+
+<script>
+    function toggleToc() {
+        const container = document.getElementById('toc-container');
+        const arrow = document.getElementById('toc-arrow');
+        const button = document.getElementById('toc-button');
+        const isHidden = container.classList.contains('hidden');
+        
+        if (isHidden) {
+            container.classList.remove('hidden');
+            arrow.classList.add('rotate-180');
+            button.setAttribute('aria-expanded', 'true');
+        } else {
+            container.classList.add('hidden');
+            arrow.classList.remove('rotate-180');
+            button.setAttribute('aria-expanded', 'false');
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "watcher": {
+    "ignore": [
+      ".venv/**",
+      "**/.venv/**"
+    ]
+  },
+  "permission": {
+    "read": {
+      "*": "allow",
+      ".venv/**": "deny",
+      "**/.venv/**": "deny"
+    },
+    "edit": {
+      "*": "allow",
+      ".venv/**": "deny",
+      "**/.venv/**": "deny"
+    }
+  }
+}
+
