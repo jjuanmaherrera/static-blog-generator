@@ -1,4 +1,8 @@
-# My First Example Post
+---
+title: My First Example Post
+description: This is an example.
+tags: [demo]
+---
 
 This is an example post to test if the `.gitignore` configuration is working correctly.
 
