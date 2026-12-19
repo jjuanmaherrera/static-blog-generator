@@ -1,0 +1,66 @@
+# Blog Generator
+
+A simple static site generator that transforms Markdown files into a styled HTML blog.
+
+## Features
+
+- **Markdown to HTML**: Converts Markdown content into HTML with Table of Contents support.
+- **Interactive Question Decks**: Use a custom syntax to create interactive Q&A sections.
+- **Automatic Image Handling**: Automatically maps local image paths to the correct web-accessible paths.
+- **Templating**: Uses Jinja2 for flexible and clean HTML layouts.
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.x
+- `pip` (Python package installer)
+
+### Installation
+
+1. Clone this repository to your local machine.
+2. Install the required dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+### Usage
+
+1. **Add Content**: Place your Markdown files in the `content/` directory.
+2. **Add Images**: Place any images you want to use in `content/images/`.
+3. **Generate Site**: Run the generator script:
+
+   ```bash
+   python generator.py
+   ```
+4. **View Your Blog**: The finished website will be generated in the `public/` directory. 
+
+To view the blog correctly (with working images and links), it is recommended to run a local web server instead of opening the file directly. Navigate to the `public` directory and run:
+
+```bash
+cd public
+python3 -m http.server 8080
+```
+
+Then, open your browser and go to `http://localhost:8080`.
+
+
+## Custom Syntax: Question Decks
+
+You can create interactive "Show Answer" blocks using the following syntax in your Markdown files:
+
+```markdown
+::: question
+Your interesting question here?
+
+This is the answer or explanation that will be revealed when the user clicks "Show answer".
+:::
+```
+
+## Project Structure
+
+- `content/`: Source Markdown files and images.
+- `templates/`: HTML templates (Jinja2) that define the site's layout.
+- `public/`: The output directory containing the generated static website.
+- `generator.py`: The main script that performs the transformation and build process.

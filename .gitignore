@@ -219,5 +219,10 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
-# Streamlit
-.streamlit/secrets.toml
+# Project specific
+/content/*
+!/content/.gitkeep
+!/content/example-post.md
+/public/*
+!/public/.gitkeep
+
