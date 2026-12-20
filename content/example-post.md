@@ -2,6 +2,7 @@
 title: My First Example Post
 description: This is an example.
 tags: [demo]
+draft: true
 ---
 
 This is an example post to test if the `.gitignore` configuration is working correctly.

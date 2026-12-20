@@ -58,6 +58,28 @@ This is the answer or explanation that will be revealed when the user clicks "Sh
 :::
 ```
 
+## Post Metadata
+
+You can add YAML frontmatter to your Markdown files to configure post-specific settings:
+
+| Key | Description |
+| --- | --- |
+| `title` | The title of the post. |
+| `description` | A short description for the post. |
+| `tags` | A list of tags associated with the post. |
+| `draft` | If set to `true`, the post will be skipped during generation. |
+
+Example:
+
+```markdown
+---
+title: My Post Title
+description: A description of my post.
+tags: [tech, tutorial]
+draft: true
+---
+```
+
 ## Project Structure
 
 - `content/`: Source Markdown files and images.
