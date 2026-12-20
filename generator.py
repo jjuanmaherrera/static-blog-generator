@@ -104,6 +104,12 @@ def build_site():
             metadata = {'title': md_file.stem, 'description': ''}
             md_text = raw_content
 
+        # Skip if it's a draft
+        if metadata.get('draft') is True:
+            print(f"Skipping draft: {md_file.name}")
+            continue
+
+
         # --- NEW STEP: Transform the image paths BEFORE converting to HTML ---
         md_text = transform_image_paths(md_text)
         # --- NEW STEP: Transform Question Decks ---
