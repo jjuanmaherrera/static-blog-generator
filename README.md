@@ -5,6 +5,7 @@ A simple static site generator that transforms Markdown files into a styled HTML
 ## Features
 
 - **Markdown to HTML**: Converts Markdown content into HTML with Table of Contents support.
+- **SEO Optimized**: Automatically generates meta descriptions, canonical tags, `sitemap.xml`, and `robots.txt`.
 - **Interactive Question Decks**: Use a custom syntax to create interactive Q&A sections.
 - **Automatic Image Handling**: Automatically maps local image paths to the correct web-accessible paths.
 - **Templating**: Uses Jinja2 for flexible and clean HTML layouts.
@@ -45,7 +46,18 @@ python3 -m http.server 8080
 
 Then, open your browser and go to `http://localhost:8080`.
 
-## Customizing Styles
+## Configuration
+
+### SEO Configuration
+
+To ensure SEO features like canonical tags and sitemaps work correctly, you **must** set the `BASE_URL` in `generator.py` to your actual domain:
+
+```python
+# generator.py
+BASE_URL = 'https://yourdomain.com'
+```
+
+### Customizing Styles
 
 This project uses Tailwind CSS. To customize the site's appearance:
 
@@ -53,7 +65,6 @@ This project uses Tailwind CSS. To customize the site's appearance:
 2. Run `python generator.py` to rebuild the site.
 
 The generator will automatically compile and minify the CSS into `public/assets/css/style.css` during the build process.
-
 
 ## Custom Syntax: Question Decks
 
@@ -67,21 +78,14 @@ This is the answer or explanation that will be revealed when the user clicks "Sh
 :::
 ```
 
-## Customizing Styles
+## Markdown Frontmatter
 
-This project uses Tailwind CSS. To customize the site's appearance:
-
-1. Edit the source CSS file at `templates/assets/css/input.css`.
-2. Run `python generator.py` to rebuild the site.
-
-The generator will automatically compile and minify the CSS into `public/assets/css/style.css` during the build process.
-
-You can add YAML frontmatter to your Markdown files to configure post-specific settings:
+You can add YAML frontmatter to your Markdown files to configure post-specific settings. These settings are crucial for SEO.
 
 | Key | Description |
 | --- | --- |
 | `title` | The title of the post. |
-| `description` | A short description for the post. |
+| `description` | A short description used for the SEO `<meta>` tag. |
 | `tags` | A list of tags associated with the post. |
 | `draft` | If set to `true`, the post will be skipped during generation. |
 
@@ -90,9 +94,9 @@ Example:
 ```markdown
 ---
 title: My Post Title
-description: A description of my post.
+description: A description of my post used for SEO.
 tags: [tech, tutorial]
-draft: true
+draft: false
 ---
 ```
 
