@@ -3,6 +3,7 @@ import yaml
 import markdown
 import shutil
 import re  # <--- NEW: Required for path transformation
+import subprocess
 from jinja2 import Environment, FileSystemLoader
 from pathlib import Path
 
@@ -79,6 +80,16 @@ def build_site():
         shutil.rmtree(OUTPUT_DIR)
     os.makedirs(os.path.join(OUTPUT_DIR, 'posts'), exist_ok=True)
     os.makedirs(os.path.join(OUTPUT_DIR, 'assets', 'img'), exist_ok=True)
+    os.makedirs(os.path.join(OUTPUT_DIR, 'assets', 'css'), exist_ok=True)
+
+    # Build Tailwind CSS
+    print("Building Tailwind CSS...")
+    subprocess.run([
+        "/usr/local/bin/tailwindcss",
+        "-i", "templates/assets/css/input.css",
+        "-o", os.path.join(OUTPUT_DIR, "assets/css/style.css"),
+        "--minify"
+    ], check=True)
 
     # 2. NEW: Copy local images from content/images to public/assets/img
     src_images = os.path.join(CONTENT_DIR, 'images')

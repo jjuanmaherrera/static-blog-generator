@@ -45,6 +45,15 @@ python3 -m http.server 8080
 
 Then, open your browser and go to `http://localhost:8080`.
 
+## Customizing Styles
+
+This project uses Tailwind CSS. To customize the site's appearance:
+
+1. Edit the source CSS file at `templates/assets/css/input.css`.
+2. Run `python generator.py` to rebuild the site.
+
+The generator will automatically compile and minify the CSS into `public/assets/css/style.css` during the build process.
+
 
 ## Custom Syntax: Question Decks
 
@@ -58,7 +67,14 @@ This is the answer or explanation that will be revealed when the user clicks "Sh
 :::
 ```
 
-## Post Metadata
+## Customizing Styles
+
+This project uses Tailwind CSS. To customize the site's appearance:
+
+1. Edit the source CSS file at `templates/assets/css/input.css`.
+2. Run `python generator.py` to rebuild the site.
+
+The generator will automatically compile and minify the CSS into `public/assets/css/style.css` during the build process.
 
 You can add YAML frontmatter to your Markdown files to configure post-specific settings:
 
